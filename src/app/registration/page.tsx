@@ -3,7 +3,8 @@
 import React from 'react';
 import classes from './page.module.css';
 import Button from '@/components/Button';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 interface SubmitFormState {
     isLoading: boolean;
@@ -385,7 +386,7 @@ const FormContainer = () => {
         </h2>
         <p className="leading-8 text-xl font-light italic w-full xl:w-[75%]">
           Join one of our local teams and develop yourself through practical
-          experiences in the worldÃ¢â‚¬â„¢s largest youth lead organisation
+          experiences in the world{`'`}s largest youth lead organisation
         </p>
         {!showForm && (
           <button
@@ -405,25 +406,25 @@ const FormContainer = () => {
         >
           {submitForm.data ? (
             <div
-              className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-80 flex justify-center items-center z-50"
+              className="fixed top-0 left-0 w-full h-full bg-[#000000b7] flex justify-center items-center z-50"
               onClick={() =>
                 setSubmitForm((prevState) => ({ ...prevState, data: null }))
               }
             >
               <div
-                className={`bg-white items-center justify-center p-8 rounded-lg shadow-lg w-[95%] sm:w-[70%] lg:w-[80%] h-[240px] sm:h-[200px] md:h-[300px] lg:h-[240px] xl:h-[200px] text-center`}
+                className={`bg-white flex flex-col lg:flex-row items-center lg:items-start justify-around gap-[30px] px-5 sm:px-8 py-5 sm:py-16 rounded-lg shadow-lg w-[95%] sm:w-[70%] lg:w-[80%] relative `}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex flex-col gap-4">
-                  <h3 className="text-2xl md:text-[36px] lg:text-[40px] font-bold text-[#037EF3] leading-8 md:leading-10">
-                    Your registration was successful!
-                  </h3>
-
-                  <p className="italic text-sm md:text-xl leading-6 md:leading-8 text-[#52565E]">
-                    Thank you for taking the first step toward joining AIESEC.
-                    Expect to hear from us soon. We look forward to welcoming
-                    you.
-                  </p>
+                <button className='absolute top-[10px] right-[10px] sm:right-[20px] pointer-events-auto inline-flex cursor-pointer items-center justify-center p-1 text-black text-body font-medium lg:text-rd-body-02 ' onClick={() =>
+                setSubmitForm((prevState) => ({ ...prevState, data: null }))
+              } >X</button>
+                <div>
+                    <img src='/images/suveyPic.png' className='h-[176px] lg:h-[294px] w-[300px] lg:w-[500px] object-cover ' alt="Take the Suvey"/>
+                </div>
+                <div className='lg:max-w-[400px] h-full flex flex-col gap-[15px] text-center lg:text-left '>
+                    <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Thank you for taking the first step toward joining AIESEC! Your registration was successful.</p>
+                    <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Because your voice matters, we would like you to spare a few minutes to take the Youth Signal Survey.</p>
+                    <Link className="pointer-events-auto inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-body font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal " href="https://bit.ly/YSS_2026">Take the Survey</Link>
                 </div>
               </div>
             </div>
