@@ -1,7 +1,7 @@
 export const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact Us", href: "mailto:nigeria@aiesec.net" },
   { label: "Brand Resources", href: "/brand-resources" },
   { label: "Partner with Us", href: "/become-a-partner" },
 ];
@@ -25,8 +25,8 @@ export const socialLinks = [
 ];
 
 export const legalLinks = [
-  { label: "Terms and Conditions", href: "/terms-and-conditions" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Request Terms and Conditions", href: "mailto:nigeria@aiesec.net?subject=Terms%20and%20Conditions%20request" },
+  { label: "Request Privacy Policy", href: "mailto:nigeria@aiesec.net?subject=Privacy%20Policy%20request" },
 ];
 
 export const officeAddress = {

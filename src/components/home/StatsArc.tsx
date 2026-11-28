@@ -12,6 +12,13 @@ export interface StatsArcProps {
   stats?: Stat[];
 }
 
+// The motion paths use the coordinates of the mobile SVG below as percentages
+// of its 390 × 250 viewBox, so the portraits follow the strokes at any width.
+const mobilePaths = {
+  outer: "[--portrait-path:shape(from_-14.1026%_58%,curve_to_114.1026%_58%_with_50%_-10%)]",
+  inner: "[--portrait-path:shape(from_-14.1026%_94%,curve_to_114.1026%_94%_with_50%_22%)] [animation-direction:reverse] [animation-duration:50s]",
+};
+
 const defaultStats: Stat[] = [
   { value: "100,000+", label: "youths impacted", mobileLabel: "youths" },
   { value: "900+", label: "active volunteers", mobileLabel: "volunteers" },
@@ -179,12 +186,12 @@ export default function StatsArc({ stats = defaultStats }: StatsArcProps) {
           <path d="M-55 235 Q195 55 445 235" stroke="#e3e3e3" strokeWidth="2" />
         </svg>
         {[
-          { id: "stat-avatar-1", left: 42.5, top: 24.5 },
-          { id: "stat-avatar-2", left: 20, top: 66 },
-          { id: "stat-avatar-3", left: 78, top: 65 },
-          { id: "stat-avatar-4", left: 93, top: 39.5 },
+          { id: "stat-avatar-1", path: mobilePaths.outer, position: "left-[42.5%] top-[24.5%] [animation-delay:-27s]" },
+          { id: "stat-avatar-2", path: mobilePaths.inner, position: "left-1/5 top-[66%] [animation-delay:-36s]" },
+          { id: "stat-avatar-3", path: mobilePaths.inner, position: "left-[78%] top-[65%] [animation-delay:-15s]" },
+          { id: "stat-avatar-4", path: mobilePaths.outer, position: "left-[93%] top-[39.5%] [animation-delay:-49s]" },
         ].map((avatar) => (
-          <div key={avatar.id} className="absolute size-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-aiesec-blue p-[2px]" style={{ left: `${avatar.left}%`, top: `${avatar.top}%` }}>
+          <div key={avatar.id} className={`partner-portrait absolute size-10 -translate-1/2 rounded-full bg-aiesec-blue p-[2px] ${avatar.path} ${avatar.position}`}>
             <div className="aspect-square overflow-hidden rounded-full bg-white p-px">
               <CloudImage id={avatar.id} alt="AIESEC in Nigeria participant" className="h-full w-full rounded-full object-cover" />
             </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CloudImage from "@/components/CloudImage";
+import NewsletterForm from "./NewsletterForm";
 import {
   companyLinks,
   forYouthsLinks,
@@ -36,29 +37,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <form className="w-full lg:max-w-[653px]">
-            <label
-              htmlFor="newsletter-email"
-              className="mb-2 block text-body text-white lg:mb-4 lg:text-rd-body-02 adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
-            >
-              Enter email address
-            </label>
-            <div className="flex items-center gap-2 lg:gap-3">
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                placeholder="e.g johnemmanuel@gmail.com"
-                className="h-12.5 w-full min-w-0 flex-1 rounded-pill bg-aiesec-neutral-700 px-5 py-3.5 text-body text-white placeholder:text-aiesec-neutral-300 outline-none autofill:shadow-[inset_0_0_0_1000px_var(--color-aiesec-neutral-700)] autofill:[-webkit-text-fill-color:var(--color-white)] lg:h-19 lg:px-6 lg:py-5 lg:text-rd-body-02 adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
-              />
-              <button
-                type="submit"
-                className="flex h-11.75 w-27.25 shrink-0 self-center items-center justify-center rounded-pill bg-aiesec-neutral-300 px-5 py-3.5 text-body leading-[19px] tracking-normal text-aiesec-heading transition-colors lg:h-17 lg:w-41.25 lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-9 lg:tracking-[-0.01em] lg:text-aiesec-neutral-900 adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
-              >
-                Subscribe
-              </button>
-            </div>
-          </form>
+          <NewsletterForm />
         </div>
       </div>
 

@@ -23,7 +23,7 @@ export default function MembershipPage() {
   return (
     <main className = "bg-white">
       <RecruitmentTicker />
-      <section aria-labelledby="membership-heading">
+      <section aria-labelledby="membership-heading" className="[&_h1]:hero-type-highlight">
         <ScrollRevealHero
           photos={photos}
           segments={[

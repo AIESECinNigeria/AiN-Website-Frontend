@@ -53,7 +53,7 @@ export default function Focus() {
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.6 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-subheading text-aiesec-blue lg:text-rd-heading-02"
         >
@@ -66,11 +66,11 @@ export default function Focus() {
               key={area.title}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
+              viewport={{ once: true }}
               transition={{
                 duration: 0.6,
                 ease: "easeOut",
-                delay: index * 0.2,
+                delay: (index % 2) * 0.1,
               }}
               className="flex cursor-pointer flex-col gap-4 rounded-2xl bg-aiesec-section p-4 [&:last-child>p]:text-[15px] lg:min-h-[205px] lg:[&:nth-child(3)]:w-[calc(100%+4px)] lg:[&:nth-child(5)]:mr-2 lg:[&:nth-child(6)]:ml-2 lg:[&:last-child>p]:text-xl"
             >
