@@ -21,7 +21,7 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   // .button (including max-lg breakpoint for <= 1023px)
   const baseButton = !subClass
-    ? 'w-full cursor-pointer rounded-[4px] border-none py-4 font-["Lato"] text-[16px] font-semibold not-italic leading-[24px] max-lg:py-2 max-lg:text-[14px] max-lg:leading-[23px]'
+    ? 'w-full cursor-pointer rounded-[30px] border-none py-4 font-["Lato"] text-[16px] font-semibold not-italic leading-[24px] max-lg:py-2 max-lg:text-[14px] max-lg:leading-[23px]'
     : '';
 
   // .nv (including max-lg breakpoint for <= 1023px and disabled state)
