@@ -747,9 +747,9 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.aiesec_participationError}
                 >
-                  <label htmlFor="event" className="font-bold">
+                  {/* <label htmlFor="event" className="font-bold">
                     Have you participated in any AIESEC event(s) before?
-                  </label>
+                  </label> */}
                   <select
                     id="aiesec_participation"
                     name="aiesec_participation"
@@ -758,7 +758,7 @@ const FormContainer = () => {
                     required
                   >
                     <option value="" disabled selected>
-                      Select an option
+                    Have you participated in any AIESEC event(s) before?
                     </option>
                     <option value="yes">Yes</option>
                     <option value="no">No</option>
@@ -768,14 +768,14 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.event_participatedError}
                 >
-                  <label htmlFor="aiesec" className="font-bold">
+                  {/* <label htmlFor="aiesec" className="font-bold">
                     If yes, which AIESEC event(s)?
-                  </label>
+                  </label> */}
                   <input
                     type="text"
                     id="event_participated"
                     name="event_participated"
-                    placeholder=""
+                    placeholder="If yes, which AIESEC event(s)?"
                     value={formData.event_participated}
                     onChange={handleChange}
                   />
@@ -801,9 +801,9 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.interestError}
                 >
-                  <label htmlFor="interest" className="font-bold">
+                  {/* <label htmlFor="interest" className="font-bold">
                     Which of these are you interested in?
-                  </label>
+                  </label> */}
                   <select
                     id="interest"
                     name="interest"
@@ -812,7 +812,7 @@ const FormContainer = () => {
                     required
                   >
                     <option value="" disabled selected>
-                      Select an option
+                    Which of these are you interested in?
                     </option>
                     <option value="marketing">Brand and Marketing</option>
                     <option value="sales">Sales Operations</option>
@@ -830,15 +830,16 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.skillsError}
                 >
-                  <label htmlFor="skills" className="font-bold">
+                  {/* <label htmlFor="skills" className="font-bold">
                     Do you have any specific skills you would like us to know
                     about?
-                  </label>
+                  </label> */}
                   <input
                     type="text"
                     id="skills"
                     name="skills"
-                    placeholder="Photography"
+                    placeholder="Do you have any specific skills you would like us to know
+                    about?"
                     value={formData.skills}
                     onChange={handleChange}
                     required
@@ -848,9 +849,9 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.hear_about_recruitmentError}
                 >
-                  <label htmlFor="channel" className="font-bold">
+                  {/* <label htmlFor="channel" className="font-bold">
                     How did you hear about recruitment?
-                  </label>
+                  </label> */}
                   <select
                     id="hear_about_recruitment"
                     name="hear_about_recruitment"
@@ -859,7 +860,7 @@ const FormContainer = () => {
                     required
                   >
                     <option value="" disabled selected>
-                      Select an option
+                    How did you hear about recruitment?
                     </option>
                     {referralSources.map((source) => (
                       <option key={source} value={source}>
