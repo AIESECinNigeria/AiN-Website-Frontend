@@ -157,10 +157,10 @@
   .oneChild > input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #caccd1;
+    /* border: 1px solid #caccd1; */
     border-radius: 5px;
-    color: #000;
-    background-color: transparent;
+    background-color: #F9F9F9;
+    color: #3A3A3A;
     margin-bottom: 15px;
     margin-top: 5px;
   }
@@ -168,16 +168,19 @@
   .oneChild select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #caccd1;
+    /* border: 1px solid #caccd1; */
     border-radius: 5px;
-    color: #000;
-    background-color: transparent;
+    color: #3A3A3A;
+    background-color: #F9F9F9;
     margin-bottom: 15px;
     margin-top: 5px;
     cursor: pointer;
   }
   .oneChild > input::placeholder {
-    color: #caccd1;
+    color: #3A3A3A;
+  }
+  .oneChild > select:disabled {
+    color: #3A3A3A;
   }
   
   .done {

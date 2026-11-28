@@ -548,9 +548,9 @@ const FormContainer = () => {
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.academic_situationError}
                 >
-                  <label htmlFor="acad" className="font-bold">
-                    Academic Situation
-                  </label>
+                  {/* <label htmlFor="acad" className="font-bold">
+                    
+                  </label> */}
                   <select
                     id="academic_situation"
                     name="academic_situation"
@@ -558,10 +558,11 @@ const FormContainer = () => {
                     onChange={handleChange}
                   >
                     <option value="" disabled>
-                      Select an option
+                      Academic Situation
                     </option>
                     <option value="student">Student</option>
                     <option value="graduate">Graduate</option>
+                    <option value="graduate">Post-Graduate</option>
                   </select>
                 </div>
                 <div
@@ -639,9 +640,9 @@ const FormContainer = () => {
                   }}
                 >
                   {/* Academic Institution Dropdown */}
-                  <label htmlFor="location" className="font-bold">
-                    Name of academic institution
-                  </label>
+                  {/* <label htmlFor="location" className="font-bold">
+                    
+                  </label> */}
                   <select
                     id="name_of_school"
                     name="name_of_school"
@@ -649,7 +650,7 @@ const FormContainer = () => {
                     onChange={handleChange}
                   >
                     <option value="" disabled>
-                      Select an option
+                      Name of Academic Institution
                     </option>
                     {formData?.school_location &&
                       universities[formData.school_location].map((city) => (
