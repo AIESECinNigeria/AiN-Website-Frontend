@@ -413,19 +413,19 @@ const FormContainer = () => {
               }
             >
               <div
-                className={`bg-white flex flex-col lg:flex-row items-center lg:items-start justify-around gap-[30px] px-5 sm:px-8 py-5 sm:py-16 rounded-lg shadow-lg w-[95%] sm:w-[70%] lg:w-[80%] relative `}
+                className={`bg-white flex flex-col lg:flex-row items-center lg:items-start justify-center gap-[30px] px-5 sm:px-8 py-5 sm:py-16 rounded-[20px] sm:rounded-[30px] shadow-lg w-[85%] sm:w-[70%] lg:w-[70%] relative `}
                 onClick={(e) => e.stopPropagation()}
               >
-                <button className='absolute top-[10px] right-[10px] sm:right-[20px] pointer-events-auto inline-flex cursor-pointer items-center justify-center p-1 text-black text-body font-medium lg:text-rd-body-02 ' onClick={() =>
+                <button className='absolute top-[10px] right-[8px] sm:right-[20px] pointer-events-auto inline-flex cursor-pointer items-center justify-center p-1 text-black text-body font-medium lg:text-rd-body-02 ' onClick={() =>
                 setSubmitForm((prevState) => ({ ...prevState, data: null }))
               } >X</button>
                 <div>
-                    <img src='/images/suveyPic.png' className='h-[176px] lg:h-[294px] w-[300px] lg:w-[500px] object-cover ' alt="Take the Suvey"/>
+                    <img src='/images/suveyPic.png' className='h-[176px] lg:h-[353px] w-[300px] lg:w-[600px] object-cover ' alt="Take the Suvey"/>
                 </div>
-                <div className='lg:max-w-[400px] h-full flex flex-col gap-[15px] text-center lg:text-left '>
+                <div className='max-w-[300px] lg:max-w-[400px] h-full flex flex-col gap-[15px] text-center lg:text-left '>
                     <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Thank you for taking the first step toward joining AIESEC! Your registration was successful.</p>
                     <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Because your voice matters, we would like you to spare a few minutes to take the Youth Signal Survey.</p>
-                    <Link className="pointer-events-auto inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-body font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal " href="https://bit.ly/YSS_2026">Take the Survey</Link>
+                    <Link className="pointer-events-auto inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-body font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal mt-[20px] " href="https://bit.ly/YSS_2026">Take the Survey</Link>
                 </div>
               </div>
             </div>
