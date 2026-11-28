@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-type SubmitStatus = "idle" | "submitting" | "subscribed";
+type SubmitStatus = "idle" | "submitting" | "subscribed" | "duplicate" | "error";
 
 export default function NewsletterForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const resetTimer = useRef<number | null>(null);
+  const busy = status === "submitting" || status === "subscribed";
 
   useEffect(
     () => () => {
@@ -17,7 +18,7 @@ export default function NewsletterForm() {
 
   const submitMail = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status !== "idle") return;
+    if (busy) return;
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -31,11 +32,16 @@ export default function NewsletterForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
+        signal: AbortSignal.timeout(15000),
       });
 
       const result = await response.json();
+      if (result?.detail === "already registered") {
+        setStatus("duplicate");
+        return;
+      }
       if (!response.ok || result?.detail !== "registration success") {
-        setStatus("idle");
+        setStatus("error");
         return;
       }
 
@@ -46,7 +52,7 @@ export default function NewsletterForm() {
         resetTimer.current = null;
       }, 3000);
     } catch {
-      setStatus("idle");
+      setStatus("error");
     }
   };
 
@@ -58,31 +64,40 @@ export default function NewsletterForm() {
         : "Subscribe";
 
   return (
-    <form className="w-full lg:max-w-[clamp(520px,43.19vw,653px)]" onSubmit={submitMail}>
+    <form className="w-full lg:max-w-[653px]" onSubmit={submitMail}>
       <label
         htmlFor="newsletter-email"
-        className="mb-2 block text-body text-white lg:mb-4 lg:text-[clamp(20px,1.59vw,24px)] lg:leading-[150%]"
+        className="mb-2 block text-body text-white lg:mb-4 lg:text-rd-body-02 adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
       >
         Enter email address
       </label>
-      <div className="flex items-center gap-2 lg:gap-[clamp(10px,0.79vw,12px)]">
+      <div className="flex items-center gap-2 lg:gap-3">
         <input
           id="newsletter-email"
           name="email"
           type="email"
           required
+          autoComplete="email"
+          readOnly={busy}
+          onChange={() => {
+            if (status === "duplicate" || status === "error") setStatus("idle");
+          }}
           placeholder="e.g johnemmanuel@gmail.com"
-          className="h-12.5 w-full min-w-0 flex-1 rounded-pill bg-aiesec-neutral-700 px-5 py-3.5 text-body text-white placeholder:text-aiesec-neutral-300 outline-none lg:h-[clamp(60px,5.03vw,76px)] lg:px-[clamp(20px,1.59vw,24px)] lg:py-5 lg:text-[clamp(20px,1.59vw,24px)] lg:leading-[150%]"
+          className="peer h-12.5 w-full min-w-0 flex-1 rounded-pill bg-aiesec-neutral-700 px-5 py-3.5 text-body text-white placeholder:text-aiesec-neutral-300 outline-none focus-visible:ring-2 focus-visible:ring-aiesec-blue autofill:shadow-[inset_0_0_0_1000px_var(--color-aiesec-neutral-700)] autofill:[-webkit-text-fill-color:var(--color-white)] lg:h-19 lg:px-6 lg:py-5 lg:text-rd-body-02 adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
         />
         <button
           type="submit"
-          disabled={status !== "idle"}
+          disabled={busy}
           aria-live="polite"
-          className="flex h-11.75 w-27.25 shrink-0 self-center items-center justify-center rounded-pill bg-aiesec-neutral-300 px-5 py-3.5 text-body leading-[19px] tracking-normal text-aiesec-heading transition-colors disabled:cursor-not-allowed disabled:opacity-70 lg:h-[clamp(56px,4.5vw,68px)] lg:w-[clamp(136px,10.91vw,165px)] lg:px-[clamp(24px,2.12vw,32px)] lg:py-4 lg:text-[clamp(20px,1.59vw,24px)] lg:leading-9 lg:tracking-[-0.01em] lg:text-aiesec-neutral-900"
+          className="flex h-11.75 w-27.25 shrink-0 self-center items-center justify-center rounded-pill bg-aiesec-neutral-300 px-5 py-3.5 text-body leading-[19px] tracking-normal text-aiesec-heading transition-colors peer-valid:bg-aiesec-blue peer-valid:text-white disabled:opacity-70 lg:h-17 lg:w-41.25 lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-9 lg:tracking-[-0.01em] adaptive-shell:lg:text-adaptive-24 adaptive-shell:lg:leading-[1.5]"
         >
           {buttonLabel}
         </button>
       </div>
+      <p role="status" className="text-body text-white not-empty:mt-2">
+        {status === "duplicate" && "This email is already subscribed."}
+        {status === "error" && "We couldn’t subscribe this email. Please try again."}
+      </p>
     </form>
   );
 }

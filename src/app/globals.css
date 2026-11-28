@@ -150,10 +150,34 @@
 
   /* animation utilities */
   --animate-partner-scroll: partner-scroll 20s linear infinite;
+  --animate-partner-portrait: partner-portrait 60s linear infinite;
+
+  @keyframes partner-portrait {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+}
+
+@utility hero-type-highlight {
+  & .bg-aiesec-highlight {
+    @apply relative h-7.5 bg-aiesec-blue/10 py-0 pl-1 pr-2 lg:h-[1.2em] lg:pl-4 lg:pr-4.5;
+  }
+  & .bg-aiesec-highlight .animate-pulse {
+    @apply absolute inset-y-0 right-0 ml-0 h-full! w-1 lg:w-1.5;
+  }
 }
 
 @utility text-footer-link {
   @apply text-body font-light italic;
+}
+
+@utility partner-portrait {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (offset-path: shape(from 0% 0%, line to 100% 100%)) {
+      @apply left-0! top-0! translate-none! animate-partner-portrait [offset-rotate:0deg];
+      offset-path: var(--portrait-path);
+    }
+  }
 }
 
 /* Only the redesigned routes opt their shared chrome into adaptive styling. */
