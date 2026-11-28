@@ -610,9 +610,9 @@ const FormContainer = () => {
                         : 'block',
                   }}
                 >
-                  <label htmlFor="location" className="font-bold">
+                  {/* <label htmlFor="location" className="font-bold">
                     Location of academic institution
-                  </label>
+                  </label> */}
                   <select
                     id="school_location"
                     name="school_location"
@@ -620,7 +620,7 @@ const FormContainer = () => {
                     onChange={handleChange}
                   >
                     <option value="" disabled>
-                      Select an option
+                    Location of academic institution
                     </option>
                     {cities.map((city) => (
                       <option value={city}>{city}</option>
@@ -838,8 +838,7 @@ const FormContainer = () => {
                     type="text"
                     id="skills"
                     name="skills"
-                    placeholder="Do you have any specific skills you would like us to know
-                    about?"
+                    placeholder="Do you have any specific skills you would like us to know about?"
                     value={formData.skills}
                     onChange={handleChange}
                     required
