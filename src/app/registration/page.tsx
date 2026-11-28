@@ -110,17 +110,17 @@ interface FormData {
     hear_about_recruitment: string;
 }
 
+const studyLevels = [
+  '100 Level', '200 Level', '300 Level', '400 Level', '500 Level', '600 Level', 'N/A',
+];
+
 const referralSources = [
-'Instagram',
-'Facebook',
-'LinkedIn',
-'Twitter',
-'Email',
-'WhatsApp',
-'AIESEC Event',
-'Word of Mouth',
-'Friend',
-'Other',
+  { value: 'AIESEC Member', label: 'AIESEC Member' },
+  { value: 'AIESEC Event', label: 'AIESEC Event' },
+  { value: 'Email', label: 'Email' },
+  { value: 'Twitter', label: 'X' },
+  { value: 'Instagram', label: 'Instagram' },
+  { value: 'LinkedIn', label: 'Linkedin' },
 ];
 
 const FormContainer = () => {
@@ -215,6 +215,7 @@ const FormContainer = () => {
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
+      ...(name === 'aiesec_participation' && value === 'no' ? { event_participated: '' } : {}),
     }));
   };
 
@@ -553,17 +554,18 @@ const FormContainer = () => {
                     
                   </label> */}
                   <select
+                    className="registration-dropdown"
+                    aria-label="Academic Situation"
                     id="academic_situation"
                     name="academic_situation"
                     value={formData.academic_situation}
                     onChange={handleChange}
                   >
-                    <option value="" disabled>
+                    <option value="" disabled hidden>
                       Academic Situation
                     </option>
-                    <option value="student">Student</option>
                     <option value="graduate">Graduate</option>
-                    <option value="graduate">Post-Graduate</option>
+                    <option value="student">Undergraduate</option>
                   </select>
                 </div>
                 <div
@@ -588,16 +590,18 @@ const FormContainer = () => {
                     onChange={handleChange}
                   /> */}
                   <select
+                    className="registration-dropdown [--menu-gap:8px] [--menu-padding:10px]"
+                    aria-label="Where do you live?"
                     id="residence"
                     name="residence"
                     value={formData.residence}
                     onChange={handleChange}
                   >
-                    <option value="" disabled>
-                      Select an option
+                    <option value="" disabled hidden>
+                      Where do you live?
                     </option>
                     {cities.map((city) => (
-                      <option value={city}>{city}</option>
+                      <option key={city} value={city}>{city}</option>
                     ))}
                   </select>
                 </div>
@@ -730,14 +734,19 @@ const FormContainer = () => {
                   {/* <label htmlFor="level" className="font-bold">
                     Level of Study
                   </label> */}
-                  <input
-                    type="text"
+                  <select
+                    className="registration-dropdown min-h-12"
+                    aria-label="Level of Study"
                     id="level"
                     name="level"
-                    placeholder="Level of Study"
                     value={formData.level}
                     onChange={handleChange}
-                  />
+                  >
+                    <option value="" disabled hidden>Level of Study</option>
+                    {studyLevels.map((level) => (
+                      <option key={level} value={level}>{level}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
               <div className="flex flex-col gap-5">
@@ -752,35 +761,37 @@ const FormContainer = () => {
                     Have you participated in any AIESEC event(s) before?
                   </label> */}
                   <select
+                    className="registration-dropdown"
+                    aria-label="Have you participated in any AIESEC event(s) before?"
                     id="aiesec_participation"
                     name="aiesec_participation"
                     value={formData.aiesec_participation}
                     onChange={handleChange}
                     required
                   >
-                    <option value="" disabled selected>
-                    Have you participated in any AIESEC event(s) before?
+                    <option value="" disabled hidden>
+                      Have you participated in any AIESEC event(s) before?
                     </option>
                     <option value="yes">Yes</option>
                     <option value="no">No</option>
                   </select>
                 </div>
-                <div
-                  className={`${classes.oneChild}`}
-                  data-error={!!formErrors.event_participatedError}
-                >
-                  {/* <label htmlFor="aiesec" className="font-bold">
-                    If yes, which AIESEC event(s)?
-                  </label> */}
-                  <input
-                    type="text"
-                    id="event_participated"
-                    name="event_participated"
-                    placeholder="If yes, which AIESEC event(s)?"
-                    value={formData.event_participated}
-                    onChange={handleChange}
-                  />
-                </div>
+                {formData.aiesec_participation === 'yes' && (
+                  <div
+                    className={`${classes.oneChild}`}
+                    data-error={!!formErrors.event_participatedError}
+                  >
+                    <input
+                      type="text"
+                      id="event_participated"
+                      name="event_participated"
+                      aria-label="Which AIESEC event(s)?"
+                      placeholder="Which AIESEC event(s)?"
+                      value={formData.event_participated}
+                      onChange={handleChange}
+                    />
+                  </div>
+                )}
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.motivationError}
@@ -806,40 +817,39 @@ const FormContainer = () => {
                     Which of these are you interested in?
                   </label> */}
                   <select
+                    className="registration-dropdown [--menu-width:298px]"
+                    aria-label="Which of these are you interested in?"
                     id="interest"
                     name="interest"
                     value={formData.interest}
                     onChange={handleChange}
                     required
                   >
-                    <option value="" disabled selected>
-                    Which of these are you interested in?
+                    <option value="" disabled hidden>
+                      Which of these are you interested in?
                     </option>
-                    <option value="marketing">Brand and Marketing</option>
-                    <option value="sales">Sales Operations</option>
+                    <option value="human_resources">Human Resources</option>
                     <option value="partnerships_and_business">
-                      Partnerships and Business Development
+                      Partnership &amp; Business Development
                     </option>
                     <option value="program_management">
                       Program Management
                     </option>
-                    <option value="human_resources">Human Resources</option>
+                    <option value="marketing">Marketing</option>
                     <option value="finance">Finance</option>
+                    <option value="sales">Sales Operation</option>
                   </select>
                 </div>
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.skillsError}
                 >
-                  {/* <label htmlFor="skills" className="font-bold">
-                    Do you have any specific skills you would like us to know
-                    about?
-                  </label> */}
                   <input
                     type="text"
                     id="skills"
                     name="skills"
-                    placeholder="Do you have any specific skills you would like us to know about?"
+                    aria-label="What skills do you have?"
+                    placeholder="What skills do you have?*"
                     value={formData.skills}
                     onChange={handleChange}
                     required
@@ -853,18 +863,20 @@ const FormContainer = () => {
                     How did you hear about recruitment?
                   </label> */}
                   <select
+                    className="registration-dropdown"
+                    aria-label="How did you hear about recruitment?"
                     id="hear_about_recruitment"
                     name="hear_about_recruitment"
                     value={formData.hear_about_recruitment}
                     onChange={handleChange}
                     required
                   >
-                    <option value="" disabled selected>
-                    How did you hear about recruitment?
+                    <option value="" disabled hidden>
+                      How did you hear about recruitment?
                     </option>
-                    {referralSources.map((source) => (
-                      <option key={source} value={source}>
-                        {source}
+                    {referralSources.map(({ value, label }) => (
+                      <option key={value} value={value}>
+                        {label}
                       </option>
                     ))}
                   </select>

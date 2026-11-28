@@ -167,6 +167,43 @@
   }
 }
 
+@utility registration-dropdown {
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    @apply leading-[1.3125];
+
+    &, &::picker(select) {
+      appearance: base-select;
+    }
+
+    &::picker(select) {
+      @apply min-w-0 overflow-y-auto overscroll-contain border-0 bg-white;
+      width: min(var(--menu-width, 257px), 100%);
+      max-height: min(70dvh, 100%);
+      padding: var(--menu-padding, 15px);
+    }
+
+    & > option:not([hidden]) {
+      @apply flex min-h-[41px] cursor-pointer items-center gap-0 rounded-2xl bg-[#f9f9f9] px-3 py-2 font-sans text-sm leading-normal font-normal whitespace-normal text-black;
+    }
+
+    & > option:not([hidden]) + option {
+      margin-top: var(--menu-gap, 5px);
+    }
+
+    & > option::checkmark {
+      @apply order-last ms-auto;
+    }
+
+    & > option:hover, & > option:focus-visible {
+      @apply bg-aiesec-neutral-100;
+    }
+
+    & > option:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-aiesec-blue-dark;
+    }
+  }
+}
+
 @utility text-footer-link {
   @apply text-body font-light italic;
 }
