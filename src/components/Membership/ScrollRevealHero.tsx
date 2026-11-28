@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import CloudImage from "@/components/CloudImage";
 import {
   motion,
@@ -99,13 +100,14 @@ export default function ScrollRevealHero({ photos, segments, cta }: ScrollReveal
                 when the pinned section itself releases and scrolls off. It
                 opens the waitlist form in a modal instead of navigating. */}
             {cta && (
-              <button
-                type="button"
-                onClick={() => setWaitlistOpen(true)}
-                className="pointer-events-auto inline-flex h-[43px] min-w-[135px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-base font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal"
-              >
-                {cta.label}
-              </button>
+              // <button
+              //   type="button"
+              //   onClick={() => setWaitlistOpen(true)}
+              //   className="pointer-events-auto inline-flex h-[43px] min-w-[135px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-base font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal"
+              // >
+              //   {cta.label}
+              // </button>
+              <Link className="pointer-events-auto inline-flex h-[43px] min-w-[135px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-base font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal " href={cta.href}>{cta.label}</Link>
             )}
           </div>
         </div>

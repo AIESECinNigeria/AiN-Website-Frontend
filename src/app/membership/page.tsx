@@ -32,7 +32,7 @@ export default function MembershipPage() {
             { type: "break" },
             { type: "text", value: "to volunteer and lead." },
           ]}
-          cta={{ label: "Join Waitlist", href: "/waitlist" }}
+          cta={{ label: "Register", href: "/registration" }}
         />
         <Focus />
         <Reviews />
