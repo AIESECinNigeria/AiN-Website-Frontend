@@ -121,7 +121,7 @@ const referralSources = [
   { value: 'LinkedIn', label: 'Linkedin' },
 ];
 
-const sectionHeadingClass = 'text-subheading text-aiesec-blue lg:text-adaptive-48 lg:leading-[1.2]';
+const sectionHeadingClass = 'text-subheading text-aiesec-blue lg:text-adaptive-36 lg:leading-[1.2]';
 
 const FormContainer = () => {
     const [notification, setNotification] = useState<{
@@ -343,7 +343,7 @@ const FormContainer = () => {
   };
   
   return (
-    <div className={classes.innerContainer}>
+    <div className="bg-white lg:bg-aiesec-blue lg:py-10">
       {/* <div className={classes.roles}>
         <div className={classes.topImage}>
           <img src="/images/AIESECMember.svg" alt="AIESEC member logo" loading="lazy" />
@@ -380,9 +380,9 @@ const FormContainer = () => {
         </div>
       </div> */}
         <div
-          className={`${
-            !submitForm.data ? classes.boxForm : ''
-          } mx-auto max-w-full sm:max-w-[500px] md:max-w-[550px] lg:max-w-[800px]`}
+          className={`mx-auto w-full lg:max-w-[800px] ${
+            !submitForm.data ? 'rounded-none bg-white px-10 py-7.5 lg:rounded-[10px] lg:px-20 lg:py-15' : ''
+          }`}
         >
           {submitForm.data ? (
             <div
@@ -422,7 +422,7 @@ const FormContainer = () => {
               }}
             >
               <h1 className="sr-only">Membership registration</h1>
-              <div className={`${classes.error}`}>
+              <div className={`${classes.error} empty:hidden`}>
                 {submitForm?.error && (
                   <div
                   role="alert"
@@ -531,7 +531,7 @@ const FormContainer = () => {
                   />
                 </div>
               </div>
-              <div className="flex flex-col gap-5">
+              <div className="mt-4 flex flex-col gap-5 lg:mt-6">
                 <h2 className={sectionHeadingClass}>
                   Academic Information
                 </h2>
@@ -617,7 +617,7 @@ const FormContainer = () => {
                     Location of academic institution
                     </option>
                     {cities.map((city) => (
-                      <option value={city}>{city}</option>
+                      <option key={city} value={city}>{city}</option>
                     ))}
                   </select>
                 </div>
@@ -647,8 +647,8 @@ const FormContainer = () => {
                       Name of Academic Institution
                     </option>
                     {formData?.school_location &&
-                      universities[formData.school_location].map((city) => (
-                        <option value={city}>{city}</option>
+                      universities[formData.school_location].map((university) => (
+                        <option key={university} value={university}>{university}</option>
                       ))}
                   </select>
                   {/* Name of academic institution plain text */}
@@ -738,7 +738,7 @@ const FormContainer = () => {
                   </select>
                 </div>
               </div>
-              <div className="mb-6 flex flex-col gap-5">
+              <div className="mt-4 mb-6 flex flex-col gap-5 lg:mt-6">
                 <h2 className={sectionHeadingClass}>
                   Personal Interests
                 </h2>
