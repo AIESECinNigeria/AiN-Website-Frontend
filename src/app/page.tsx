@@ -37,7 +37,7 @@ export default function HomePage() {
           { type: "text", value: "to Life Changing Experiences." },
         ]}
         description="Your journey to global leadership starts here."
-        cta={{ label: "Volunteer with Us", href: "/ogx" }}
+        cta={{ label: "Join AIESEC", href: "/membership" }}
         className="hero-type-highlight flex w-full max-w-none! flex-col items-center bg-aiesec-section px-4! py-6! lg:px-20! lg:pt-12.25! lg:pb-12.5! [&>h1]:w-full [&>h1]:max-w-195.5 [&>h1]:text-subheading [&>h1]:font-extrabold [&>h1]:leading-[135%] [&>h1]:tracking-[-0.01em] [&>h1]:text-black lg:[&_.bg-aiesec-highlight]:mb-[calc(4.5rem-1lh)] lg:[&>h1]:font-bold lg:[&>h1]:tracking-[-0.02em] [&>p]:mt-2 [&>p]:w-full [&>p]:max-w-195.5 [&>p]:text-body [&>p]:tracking-[-0.01em] [&>p]:text-aiesec-gray lg:[&>p]:mt-4 lg:[&>p]:tracking-[-0.01em] [&>a]:mt-5 [&>a]:h-10.25 [&>a]:w-43.75 [&>a]:gap-2 [&>a]:rounded-pill [&>a]:px-6 [&>a]:py-3 [&>a]:text-base [&>a]:leading-4.75 [&>a]:tracking-normal [&>a]:whitespace-nowrap lg:[&>a]:mt-10 lg:[&>a]:h-17 lg:[&>a]:w-62.5 lg:[&>a]:px-8 lg:[&>a]:py-4 lg:[&>a]:text-rd-body-02 lg:[&>a]:tracking-[-0.01em] lg:[&>h1]:text-rd-heading-01 lg:[&>h1]:text-adaptive-60! lg:[&>p]:text-hero-subtitle lg:[&>p]:text-adaptive-32! lg:[&>a]:text-adaptive-24! lg:[&>h1]:leading-[120%] lg:[&>p]:leading-[1.3] lg:[&>a]:leading-[1.5]"
       />
 

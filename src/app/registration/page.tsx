@@ -5,6 +5,7 @@ import classes from './page.module.css';
 import Button from '@/components/Button';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface SubmitFormState {
     isLoading: boolean;
@@ -15,15 +16,19 @@ const cities = [
     'Abeokuta',
     'Abuja',
     'Akure',
+    'Awka',
     'Benin',
     'Calabar',
+    'Ekiti',
     'Enugu',
     'Ibadan',
     'Ife',
     'Ilorin',
     'Jos',
+    'Kano',
     'Lagos',
     'Port-Harcourt',
+    'Zaria',
   ];
 const universities = {
 Abeokuta: [
@@ -34,6 +39,7 @@ Abeokuta: [
 ],
 Akure: ['Federal University of Technology, Akure'],
 Abuja: ['University of Abuja', 'Bingham university', 'Nile University'],
+Awka: ['Nnamdi Azikiwe University (UNIZIK)', 'Chukwuemeka Odumegwu Ojukwu University'],
 Benin: ['University of Benin', 'Benson Idahosa University'],
 Calabar: [
     'University of Calabar',
@@ -42,6 +48,7 @@ Calabar: [
     'College of Health Technology',
     'School of Nursing',
 ],
+Ekiti: ['Ekiti State University'],
 Enugu: [
     'University of Nigeria, Nsukka',
     'University of Nigeria, Enugu Campus (UNEC)',
@@ -68,7 +75,7 @@ Jos: [
     'ATBU Bauchi',
     'Plateau State University',
 ],
-Kano: ['Skyline University'],
+Kano: ['Bayero University', 'Skyline University'],
 Lagos: [
     'University of Lagos',
     'Lagos State University',
@@ -82,6 +89,7 @@ Lagos: [
     'Rivers State University',
 ],
 Others: [] as string[],
+Zaria: ['Ahmadu Bello University'],
 };
 //Federal universityÃ‚Â Oye-Ekiti (Ekiti), Bayero University (Kano), Ahmadu Bello University (Zaria)
 
@@ -113,7 +121,8 @@ const studyLevels = [
 ];
 
 const referralSources = [
-  { value: 'AIESEC Member', label: 'AIESEC Member' },
+  { value: 'AIESEC Member - My friend', label: 'AIESEC Member - My friend' },
+  { value: 'AIESEC Member - Physical Outreach', label: 'AIESEC Member - Physical Outreach' },
   { value: 'AIESEC Event', label: 'AIESEC Event' },
   { value: 'Email', label: 'Email' },
   { value: 'Twitter', label: 'X' },
@@ -121,7 +130,7 @@ const referralSources = [
   { value: 'LinkedIn', label: 'Linkedin' },
 ];
 
-const sectionHeadingClass = 'text-subheading text-aiesec-blue lg:text-adaptive-36 lg:leading-[1.2]';
+const sectionHeadingClass = 'mb-5 text-subheading text-aiesec-blue md:mb-0 lg:text-adaptive-36 lg:leading-[1.2]';
 
 const FormContainer = () => {
     const [notification, setNotification] = useState<{
@@ -167,6 +176,9 @@ const FormContainer = () => {
     skills: '',
     hear_about_recruitment: '',
   });
+
+  const needsSchoolName = formData.academic_situation !== 'graduate' &&
+    (formData.school_location === 'Others' || formData.name_of_school === 'Others');
 
   useEffect(() => {
     const selectedLocation = formData.school_location;
@@ -215,6 +227,7 @@ const FormContainer = () => {
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
+      ...(['school_location', 'name_of_school', 'academic_situation'].includes(name) ? { other_names: '' } : {}),
       ...(name === 'aiesec_participation' && value === 'no' ? { event_participated: '' } : {}),
     }));
   };
@@ -316,7 +329,9 @@ const FormContainer = () => {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(formData),
+            body: JSON.stringify(needsSchoolName
+              ? { ...formData, name_of_school: formData.other_names.trim(), other_names: formData.other_names.trim() }
+              : formData),
             }
         );
     
@@ -392,7 +407,7 @@ const FormContainer = () => {
               }
             >
               <div
-                className={`bg-white flex flex-col lg:flex-row items-center lg:items-start justify-center gap-[30px] px-5 sm:px-8 py-5 sm:py-16 rounded-[20px] sm:rounded-[30px] shadow-lg w-[85%] sm:w-[70%] lg:w-[70%] relative `}
+                className="relative flex max-h-[calc(100dvh-2rem)] w-[85%] flex-col items-center gap-7.5 overflow-y-auto rounded-[20px] bg-white px-5 pt-10 pb-5 shadow-lg sm:w-[70%] sm:rounded-[30px] sm:px-8 sm:py-16 lg:flex-row lg:justify-center"
                 onClick={(e) => e.stopPropagation()}
               >
                 <Link
@@ -402,13 +417,13 @@ const FormContainer = () => {
                 >
                   X
                 </Link>
-                <div>
-                    <img src='/images/suveyPic.png' className='h-[176px] lg:h-[353px] w-[300px] lg:w-[600px] object-cover ' alt="Take the Suvey"/>
+                <div className="w-full max-w-[300px] shrink-0 lg:min-w-0 lg:max-w-[600px] lg:flex-[3]">
+                  <Image src="/images/suveyPic.png" alt="Youth Signal Survey: Speak up!" width={791} height={467} sizes="(min-width: 1512px) 600px, (min-width: 1024px) 42vw, 300px" className="block h-auto w-full object-contain" />
                 </div>
-                <div className='max-w-[300px] lg:max-w-[400px] h-full flex flex-col gap-[15px] text-center lg:text-left '>
-                    <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Thank you for taking the first step toward joining AIESEC! Your registration was successful.</p>
-                    <p className="text-[#5C5C5C] text-body font-medium lg:text-rd-body-02 ">Because your voice matters, we would like you to spare a few minutes to take the Youth Signal Survey.</p>
-                    <Link className="pointer-events-auto inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-aiesec-blue px-6 py-3 text-body font-medium leading-[19px] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-rd-body-02 lg:leading-normal mt-[20px] " href="https://bit.ly/YSS_2026">Take the Survey</Link>
+                <div className="flex w-full max-w-[300px] flex-col gap-[15px] text-center text-body text-[#5C5C5C] lg:min-w-0 lg:max-w-[400px] lg:flex-[2] lg:text-left lg:text-adaptive-24 lg:leading-[1.5]">
+                    <p>Thank you for taking the first step toward joining AIESEC! Your registration was successful.</p>
+                    <p>Because your voice matters, we would like you to spare a few minutes to take the Youth Signal Survey.</p>
+                    <Link className="mt-5 inline-flex w-full items-center justify-center rounded-pill bg-aiesec-blue px-6 py-3 font-medium leading-[1.2] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:px-8 lg:py-4" href="https://bit.ly/YSS_2026">Take the Survey</Link>
                 </div>
               </div>
             </div>
@@ -433,11 +448,11 @@ const FormContainer = () => {
                 </div>
                 )}
               </div>
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col md:gap-5 max-md:[&_input]:block max-md:[&_input]:h-12 max-md:[&_input]:min-w-0 max-md:[&_input]:max-w-full">
                 <h2 className={sectionHeadingClass}>
                   Personal Information
                 </h2>
-                <div className={`${classes.One} flex flex-col md:flex-row`}>
+                <div className="contents md:grid md:grid-cols-2 md:gap-x-6 lg:gap-x-[6%]">
                   <div
                     className={`${`${classes.oneChild}`}`}
                     data-error={!!formErrors.first_nameError}
@@ -473,13 +488,13 @@ const FormContainer = () => {
                     />
                   </div>
                 </div>
-                <div className={`${classes.One} flex flex-col md:flex-row`}>
+                <div className="contents md:grid md:grid-cols-2 md:gap-x-6 lg:gap-x-[6%]">
                   <div
                     className={`${classes.oneChild} relative`}
                     data-error={!!formErrors.dobError}
                   >
                     <input
-                      className="peer"
+                      className="peer max-md:appearance-none"
                       type="date"
                       id="dob"
                       name="dob"
@@ -531,7 +546,7 @@ const FormContainer = () => {
                   />
                 </div>
               </div>
-              <div className="mt-4 flex flex-col gap-5 lg:mt-6">
+              <div className="mt-4 flex flex-col md:gap-5 lg:mt-6">
                 <h2 className={sectionHeadingClass}>
                   Academic Information
                 </h2>
@@ -619,6 +634,7 @@ const FormContainer = () => {
                     {cities.map((city) => (
                       <option key={city} value={city}>{city}</option>
                     ))}
+                    <option value="Others">Others</option>
                   </select>
                 </div>
                 <div
@@ -650,6 +666,7 @@ const FormContainer = () => {
                       universities[formData.school_location].map((university) => (
                         <option key={university} value={university}>{university}</option>
                       ))}
+                    {formData.school_location && <option value="Others">Others</option>}
                   </select>
                   {/* Name of academic institution plain text */}
                   {/* <label for="location" className="font-bold">
@@ -667,23 +684,16 @@ const FormContainer = () => {
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.name_of_schoolError}
-                  style={{
-                    display:
-                      formData.academic_situation === 'graduate'
-                        ? 'none'
-                        : formData.school_location === 'Others'
-                          ? 'block'
-                          : 'none',
-                  }}
+                  hidden={!needsSchoolName}
                 >
-                  <label htmlFor="institution" className="font-bold">
-                    Can't find your State or University here? Please tell us.
-                  </label>
+                  <label htmlFor="other_names" className="sr-only">Name of your academic institution</label>
                   <input
                     type="text"
                     id="other_names"
                     name="other_names"
-                    placeholder="Covenant University, Ogun state"
+                    placeholder="Enter the name of your academic institution"
+                    required={needsSchoolName}
+                    pattern={'.*\\S.*'}
                     value={formData.other_names}
                     onChange={handleChange}
                   />
@@ -738,7 +748,7 @@ const FormContainer = () => {
                   </select>
                 </div>
               </div>
-              <div className="mt-4 mb-6 flex flex-col gap-5 lg:mt-6">
+              <div className="mt-4 mb-6 flex flex-col md:gap-5 lg:mt-6">
                 <h2 className={sectionHeadingClass}>
                   Personal Interests
                 </h2>
@@ -852,7 +862,7 @@ const FormContainer = () => {
                     How did you hear about recruitment?
                   </label> */}
                   <select
-                    className="registration-dropdown"
+                    className="registration-dropdown [--menu-width:298px]"
                     aria-label="How did you hear about recruitment?"
                     id="hear_about_recruitment"
                     name="hear_about_recruitment"
