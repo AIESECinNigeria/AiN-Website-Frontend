@@ -16,7 +16,6 @@ const cities = [
     'Abuja',
     'Akure',
     'Benin',
-    'Benue',
     'Calabar',
     'Enugu',
     'Ibadan',
@@ -36,7 +35,6 @@ Abeokuta: [
 Akure: ['Federal University of Technology, Akure'],
 Abuja: ['University of Abuja', 'Bingham university', 'Nile University'],
 Benin: ['University of Benin', 'Benson Idahosa University'],
-Benue: ['Benue State University', 'Joseph Sarwuan Tarka University'],
 Calabar: [
     'University of Calabar',
     'University of Cross River',
@@ -122,6 +120,8 @@ const referralSources = [
   { value: 'Instagram', label: 'Instagram' },
   { value: 'LinkedIn', label: 'Linkedin' },
 ];
+
+const sectionHeadingClass = 'text-subheading text-aiesec-blue lg:text-adaptive-48 lg:leading-[1.2]';
 
 const FormContainer = () => {
     const [notification, setNotification] = useState<{
@@ -342,8 +342,6 @@ const FormContainer = () => {
     }
   };
   
-  const [showForm, setShowForm] = useState(false);
-
   return (
     <div className={classes.innerContainer}>
       {/* <div className={classes.roles}>
@@ -381,29 +379,10 @@ const FormContainer = () => {
           )}
         </div>
       </div> */}
-      <div className="flex flex-col gap-3 text-center text-white w-full sm:w-[90%] md:w-[80%] lg:w-[70%] mx-auto items-center px-3 md:px-0 mb-10 ">
-        <h2 className="font-bold leading-[56px] text-5xl text-white mt-[50px] ">
-          Ready to join the community?
-        </h2>
-        <p className="leading-8 text-xl font-light italic w-full xl:w-[75%]">
-          Join one of our local teams and develop yourself through practical
-          experiences in the world{`'`}s largest youth lead organisation
-        </p>
-        {!showForm && (
-          <button
-            className="bg-white text-[#037EF3] font-bold py-4 px-6 rounded-lg hover:bg-gray-100 transition duration-300 w-[90%] md:w-[30%] lg:w-[20%]"
-            onClick={() => setShowForm(true)}
-          >
-            Get Started
-          </button>
-        )}
-      </div>
-
-      {showForm && (
         <div
           className={`${
-            showForm && !submitForm.data ? classes.boxForm : ''
-          } mx-auto sm:max-w-[500px] md:max-w-[550px] lg:max-w-[800px]`}
+            !submitForm.data ? classes.boxForm : ''
+          } mx-auto max-w-full sm:max-w-[500px] md:max-w-[550px] lg:max-w-[800px]`}
         >
           {submitForm.data ? (
             <div
@@ -416,9 +395,13 @@ const FormContainer = () => {
                 className={`bg-white flex flex-col lg:flex-row items-center lg:items-start justify-center gap-[30px] px-5 sm:px-8 py-5 sm:py-16 rounded-[20px] sm:rounded-[30px] shadow-lg w-[85%] sm:w-[70%] lg:w-[70%] relative `}
                 onClick={(e) => e.stopPropagation()}
               >
-                <button className='absolute top-[10px] right-[8px] sm:right-[20px] pointer-events-auto inline-flex cursor-pointer items-center justify-center p-1 text-black text-body font-medium lg:text-rd-body-02 ' onClick={() =>
-                setSubmitForm((prevState) => ({ ...prevState, data: null }))
-              } >X</button>
+                <Link
+                  href="/"
+                  aria-label="Return to homepage"
+                  className="absolute top-[10px] right-[8px] sm:right-[20px] pointer-events-auto inline-flex cursor-pointer items-center justify-center p-1 text-black text-body font-medium lg:text-rd-body-02"
+                >
+                  X
+                </Link>
                 <div>
                     <img src='/images/suveyPic.png' className='h-[176px] lg:h-[353px] w-[300px] lg:w-[600px] object-cover ' alt="Take the Suvey"/>
                 </div>
@@ -432,11 +415,13 @@ const FormContainer = () => {
           ) : (
             <form
               id="memberDetails"
+              className="[&_:is(input,select)]:font-sans [&_:is(input,select)]:font-normal"
               ref={formRef}
               onSubmit={(e) => {
                 e.preventDefault();
               }}
             >
+              <h1 className="sr-only">Membership registration</h1>
               <div className={`${classes.error}`}>
                 {submitForm?.error && (
                   <div
@@ -449,9 +434,9 @@ const FormContainer = () => {
                 )}
               </div>
               <div className="flex flex-col gap-5">
-                <h3 className="font-bold text-[32px] text-[#037EF3]">
+                <h2 className={sectionHeadingClass}>
                   Personal Information
-                </h3>
+                </h2>
                 <div className={`${classes.One} flex flex-col md:flex-row`}>
                   <div
                     className={`${`${classes.oneChild}`}`}
@@ -490,13 +475,11 @@ const FormContainer = () => {
                 </div>
                 <div className={`${classes.One} flex flex-col md:flex-row`}>
                   <div
-                    className={`${`${classes.oneChild}`}`}
+                    className={`${classes.oneChild} relative`}
                     data-error={!!formErrors.dobError}
                   >
-                    {/* <label htmlFor="dbirth" className="font-bold">
-                      Date of Birth
-                    </label> */}
                     <input
+                      className="peer"
                       type="date"
                       id="dob"
                       name="dob"
@@ -505,6 +488,12 @@ const FormContainer = () => {
                       onChange={handleChange}
                       required
                     />
+                    <label
+                      htmlFor="dob"
+                      className="pointer-events-none absolute inset-y-0 right-10 left-3 mt-[5px] mb-[15px] flex items-center bg-[#f9f9f9] font-sans font-normal text-aiesec-neutral-700 peer-focus-within:opacity-0 peer-valid:opacity-0"
+                    >
+                      Date of Birth
+                    </label>
                   </div>
                   <div
                     className={`${classes.oneChild}`}
@@ -543,9 +532,9 @@ const FormContainer = () => {
                 </div>
               </div>
               <div className="flex flex-col gap-5">
-                <h3 className="font-bold text-3xl md:text-[32px] text-[#037EF3]">
+                <h2 className={sectionHeadingClass}>
                   Academic Information
-                </h3>
+                </h2>
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.academic_situationError}
@@ -749,10 +738,10 @@ const FormContainer = () => {
                   </select>
                 </div>
               </div>
-              <div className="flex flex-col gap-5">
-                <h3 className="font-bold text-[32px] text-[#037EF3]">
+              <div className="mb-6 flex flex-col gap-5">
+                <h2 className={sectionHeadingClass}>
                   Personal Interests
-                </h3>
+                </h2>
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.aiesec_participationError}
@@ -849,7 +838,7 @@ const FormContainer = () => {
                     id="skills"
                     name="skills"
                     aria-label="What skills do you have?"
-                    placeholder="What skills do you have?*"
+                    placeholder="What skills do you have?"
                     value={formData.skills}
                     onChange={handleChange}
                     required
@@ -893,7 +882,6 @@ const FormContainer = () => {
             </form>
           )}
         </div>
-      )}
     </div>
   );
 };
