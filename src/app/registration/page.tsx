@@ -3,7 +3,7 @@
 import React from 'react';
 import classes from './page.module.css';
 import Button from '@/components/Button';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -88,7 +88,6 @@ Lagos: [
     'Ignatius Ajuru University of Education',
     'Rivers State University',
 ],
-Others: [] as string[],
 Zaria: ['Ahmadu Bello University'],
 };
 //Federal universityÃ‚Â Oye-Ekiti (Ekiti), Bayero University (Kano), Ahmadu Bello University (Zaria)
@@ -131,6 +130,7 @@ const referralSources = [
 ];
 
 const sectionHeadingClass = 'mb-5 text-subheading text-aiesec-blue md:mb-0 lg:text-adaptive-36 lg:leading-[1.2]';
+const nonBlankPattern = '.*\\S.*';
 
 const FormContainer = () => {
     const [notification, setNotification] = useState<{
@@ -155,6 +155,7 @@ const FormContainer = () => {
   const [waitlistFeedback, setWaitlistFeedback] = useState('');
 
   const formRef = React.useRef<HTMLFormElement>(null);
+  const [isFormValid, setIsFormValid] = useState(false);
 
   const [formData, setFormData] = React.useState<FormData>({
     first_name: '',
@@ -177,8 +178,12 @@ const FormContainer = () => {
     hear_about_recruitment: '',
   });
 
-  const needsSchoolName = formData.academic_situation !== 'graduate' &&
-    (formData.school_location === 'Others' || formData.name_of_school === 'Others');
+  const isGraduate = formData.academic_situation === 'graduate';
+  const needsSchoolName = !isGraduate && formData.name_of_school === 'Others';
+
+  useLayoutEffect(() => {
+    setIsFormValid(formRef.current?.matches(':valid') ?? false);
+  }, [formData, submitForm.data]);
 
   useEffect(() => {
     const selectedLocation = formData.school_location;
@@ -314,9 +319,16 @@ const FormContainer = () => {
   };
   
   const handleSubmit = async () => {
-    if (!formRef.current?.checkValidity()) {
+    if (submitForm.isLoading) return;
+    const form = formRef.current;
+    if (!form?.checkValidity()) {
         showToast('error', 'You have empty field(s)');
         return;
+    }
+    const application = { ...INITIAL_FORM_DATA, ...Object.fromEntries(new FormData(form)) };
+    if (needsSchoolName) {
+      application.other_names = formData.other_names.trim();
+      application.name_of_school = application.other_names;
     }
   
     setSubmitForm({ isLoading: true, data: null, error: null });
@@ -329,9 +341,7 @@ const FormContainer = () => {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(needsSchoolName
-              ? { ...formData, name_of_school: formData.other_names.trim(), other_names: formData.other_names.trim() }
-              : formData),
+            body: JSON.stringify(application),
             }
         );
     
@@ -434,6 +444,7 @@ const FormContainer = () => {
               ref={formRef}
               onSubmit={(e) => {
                 e.preventDefault();
+                void handleSubmit();
               }}
             >
               <h1 className="sr-only">Membership registration</h1>
@@ -464,6 +475,7 @@ const FormContainer = () => {
                       type="text"
                       id="first_name"
                       name="first_name"
+                      pattern={nonBlankPattern}
                       placeholder="First Name"
                       value={formData.first_name}
                       onChange={handleChange}
@@ -481,6 +493,7 @@ const FormContainer = () => {
                       type="text"
                       id="last_name"
                       name="last_name"
+                      pattern={nonBlankPattern}
                       placeholder="Last name"
                       value={formData.last_name}
                       onChange={handleChange}
@@ -521,6 +534,7 @@ const FormContainer = () => {
                       type="text"
                       id="phone"
                       name="phone"
+                      pattern={nonBlankPattern}
                       placeholder="Phone Number"
                       value={formData.phone}
                       onChange={handleChange}
@@ -562,6 +576,7 @@ const FormContainer = () => {
                     aria-label="Academic Situation"
                     id="academic_situation"
                     name="academic_situation"
+                    required
                     value={formData.academic_situation}
                     onChange={handleChange}
                   >
@@ -598,6 +613,8 @@ const FormContainer = () => {
                     aria-label="Where do you live?"
                     id="residence"
                     name="residence"
+                    required
+                    disabled={!isGraduate}
                     value={formData.residence}
                     onChange={handleChange}
                   >
@@ -625,6 +642,8 @@ const FormContainer = () => {
                   <select
                     id="school_location"
                     name="school_location"
+                    required
+                    disabled={isGraduate}
                     value={formData.school_location}
                     onChange={handleChange}
                   >
@@ -634,19 +653,13 @@ const FormContainer = () => {
                     {cities.map((city) => (
                       <option key={city} value={city}>{city}</option>
                     ))}
-                    <option value="Others">Others</option>
                   </select>
                 </div>
                 <div
                   className={`${classes.oneChild}`}
                   data-error={!!formErrors.school_locationError}
                   style={{
-                    display:
-                      formData.academic_situation === 'graduate'
-                        ? 'none'
-                        : formData.school_location === 'Others'
-                          ? 'none'
-                          : 'block',
+                    display: isGraduate ? 'none' : 'block',
                   }}
                 >
                   {/* Academic Institution Dropdown */}
@@ -656,6 +669,8 @@ const FormContainer = () => {
                   <select
                     id="name_of_school"
                     name="name_of_school"
+                    required
+                    disabled={isGraduate}
                     value={formData.name_of_school}
                     onChange={handleChange}
                   >
@@ -692,8 +707,9 @@ const FormContainer = () => {
                     id="other_names"
                     name="other_names"
                     placeholder="Enter the name of your academic institution"
-                    required={needsSchoolName}
-                    pattern={'.*\\S.*'}
+                    required
+                    disabled={!needsSchoolName}
+                    pattern={nonBlankPattern}
                     value={formData.other_names}
                     onChange={handleChange}
                   />
@@ -715,6 +731,9 @@ const FormContainer = () => {
                     type="text"
                     id="course"
                     name="course"
+                    required
+                    disabled={isGraduate}
+                    pattern={nonBlankPattern}
                     placeholder="Course of Study"
                     value={formData.course}
                     onChange={handleChange}
@@ -738,6 +757,8 @@ const FormContainer = () => {
                     aria-label="Level of Study"
                     id="level"
                     name="level"
+                    required
+                    disabled={isGraduate}
                     value={formData.level}
                     onChange={handleChange}
                   >
@@ -784,6 +805,8 @@ const FormContainer = () => {
                       type="text"
                       id="event_participated"
                       name="event_participated"
+                      required
+                      pattern={nonBlankPattern}
                       aria-label="Which AIESEC event(s)?"
                       placeholder="Which AIESEC event(s)?"
                       value={formData.event_participated}
@@ -802,6 +825,7 @@ const FormContainer = () => {
                     type="text"
                     id="motivation"
                     name="motivation"
+                    pattern={nonBlankPattern}
                     placeholder="What is your motivation for joining AIESEC?"
                     value={formData.motivation}
                     onChange={handleChange}
@@ -847,6 +871,7 @@ const FormContainer = () => {
                     type="text"
                     id="skills"
                     name="skills"
+                    pattern={nonBlankPattern}
                     aria-label="What skills do you have?"
                     placeholder="What skills do you have?"
                     value={formData.skills}
@@ -882,12 +907,10 @@ const FormContainer = () => {
                 </div>
               </div>
               <Button
-                disabled={submitForm?.isLoading}
-                onClick={() => handleSubmit()}
-                loading={submitForm?.isLoading}
+                disabled={!isFormValid}
+                loading={submitForm.isLoading}
               >
-                {' '}
-                Send Application{' '}
+                Send Application
               </Button>
             </form>
           )}
