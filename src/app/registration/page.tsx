@@ -3,7 +3,7 @@
 import React from 'react';
 import classes from './page.module.css';
 import Button from '@/components/Button';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -37,8 +37,17 @@ Abeokuta: [
     'Moshood Abiola Polytechnic Abeokuta',
     'Federal College of Education Osiele',
 ],
-Akure: ['Federal University of Technology, Akure'],
-Abuja: ['University of Abuja', 'Bingham university', 'Nile University'],
+Akure: [
+    'Federal University of Technology, Akure',
+    'Ondo State University of Medicine (UNIMED)',
+],
+Abuja: [
+    'University of Abuja',
+    'Bingham university',
+    'Nile University',
+    'FCT College of Nursing Sciences Gwagwalada',
+    'Miva Open University',
+],
 Awka: ['Nnamdi Azikiwe University (UNIZIK)', 'Chukwuemeka Odumegwu Ojukwu University'],
 Benin: ['University of Benin', 'Benson Idahosa University'],
 Calabar: [
@@ -48,14 +57,31 @@ Calabar: [
     'College of Health Technology',
     'School of Nursing',
 ],
-Ekiti: ['Ekiti State University'],
+Ekiti: [
+    'Ekiti State University',
+    'Federal University Oye Ekiti (FUOYE)',
+    'Federal University Oye Ekiti, Oye Campus',
+    'Federal University Oye Ekiti, Ido Campus',
+    'Afe Babalola University',
+],
 Enugu: [
     'University of Nigeria, Nsukka',
     'University of Nigeria, Enugu Campus (UNEC)',
     'Enugu State University of Science and Technology',
     'Federal College of Dental Technology and Therapy Enugu',
+    'University of Nigeria Teaching Hospital (UNTH, Ituku Ozalla)',
+    'Maduka University',
+    'Institute of Management and Technology, Enugu (IMT)',
+    'Godfrey Okoye University',
+    'State University of Medical and Applied Sciences (SUMAS)',
 ],
-Ife: ['Obafemi Awolowo University', 'Oduduwa University'],
+Ife: [
+    'Obafemi Awolowo University',
+    'Oduduwa University',
+    'University of Osun',
+    'Adeleke University',
+    'Osun State University',
+],
 Ibadan: [
     'University of Ibadan',
     'Lead City University',
@@ -74,6 +100,7 @@ Jos: [
     'National Film Institute Jos',
     'ATBU Bauchi',
     'Plateau State University',
+    'Plateau State Polytechnic',
 ],
 Kano: ['Bayero University', 'Skyline University'],
 Lagos: [
@@ -82,6 +109,7 @@ Lagos: [
     'Yaba College of Technology',
     'Lagos State University of Science and Technology, Ikorodu',
     'Lagos State Polytechnic, Ikorodu',
+    'Lagos University Teaching Hospital, Idi-Araba',
 ],
 'Port-Harcourt': [
     'University of Port Harcourt',
@@ -90,7 +118,14 @@ Lagos: [
 ],
 Zaria: ['Ahmadu Bello University'],
 };
-//Federal universityÃ‚Â Oye-Ekiti (Ekiti), Bayero University (Kano), Ahmadu Bello University (Zaria)
+
+// Use the more specific display names while preserving existing application values.
+const schoolLabels: Record<string, string> = {
+  'Federal University of Technology, Akure': 'Federal University of Technology, Akure (FUTA)',
+  'Nile University': 'Nile University Abuja',
+  'Plateau State University': 'Plateau State University, Bokkos',
+  'University of Nigeria, Nsukka': 'University of Nigeria, Nsukka Campus',
+};
 
 type SchoolLocation = keyof typeof universities;
 
@@ -185,24 +220,6 @@ const FormContainer = () => {
     setIsFormValid(formRef.current?.matches(':valid') ?? false);
   }, [formData, submitForm.data]);
 
-  useEffect(() => {
-    const selectedLocation = formData.school_location;
-    if (selectedLocation) {
-      setFormData((prevState) => {
-        return {
-          ...prevState,
-          name_of_school: universities[selectedLocation][0] ?? '',
-        };
-      });
-    }
-
-    if (formData.academic_situation === 'graduate') {
-      setFormData((prevState) => {
-        return { ...prevState, name_of_school: '' };
-      });
-    }
-  }, [formData?.school_location, formData.academic_situation]);
-
   const [formErrors] = React.useState({
     first_nameError: '',
     last_nameError: '',
@@ -232,7 +249,8 @@ const FormContainer = () => {
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
-      ...(['school_location', 'name_of_school', 'academic_situation'].includes(name) ? { other_names: '' } : {}),
+      ...(name === 'school_location' || name === 'academic_situation' ? { name_of_school: '', other_names: '' } : {}),
+      ...(name === 'name_of_school' ? { other_names: '' } : {}),
       ...(name === 'aiesec_participation' && value === 'no' ? { event_participated: '' } : {}),
     }));
   };
@@ -326,9 +344,24 @@ const FormContainer = () => {
         return;
     }
     const application = { ...INITIAL_FORM_DATA, ...Object.fromEntries(new FormData(form)) };
-    if (needsSchoolName) {
-      application.other_names = formData.other_names.trim();
+    if (application.name_of_school === 'Others') {
+      application.other_names = application.other_names.trim();
       application.name_of_school = application.other_names;
+    }
+
+    const hasAcademicDetails = application.academic_situation === 'graduate'
+      ? cities.includes(application.residence)
+      : application.academic_situation === 'student' && cities.includes(application.school_location) &&
+        [application.name_of_school, application.course, application.level].every(value => value.trim() !== '');
+    if (!hasAcademicDetails) {
+      setSubmitForm({
+        isLoading: false,
+        data: null,
+        error: application.academic_situation === 'graduate'
+          ? 'Select your city of residence before sending your application.'
+          : 'Complete your school location, institution, course and level before sending your application.',
+      });
+      return;
     }
   
     setSubmitForm({ isLoading: true, data: null, error: null });
@@ -679,7 +712,7 @@ const FormContainer = () => {
                     </option>
                     {formData?.school_location &&
                       universities[formData.school_location].map((university) => (
-                        <option key={university} value={university}>{university}</option>
+                        <option key={university} value={university}>{schoolLabels[university] ?? university}</option>
                       ))}
                     {formData.school_location && <option value="Others">Others</option>}
                   </select>
