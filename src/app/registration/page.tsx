@@ -190,7 +190,9 @@ const FormContainer = () => {
   const [waitlistFeedback, setWaitlistFeedback] = useState('');
 
   const formRef = React.useRef<HTMLFormElement>(null);
-  const [isFormValid, setIsFormValid] = useState(false);
+  const incompleteDialogRef = React.useRef<HTMLDialogElement>(null);
+  // Keep native submission disabled until React can handle the form.
+  const [isFormValid, setIsFormValid] = useState<boolean | null>(null);
 
   const [formData, setFormData] = React.useState<FormData>({
     first_name: '',
@@ -339,10 +341,7 @@ const FormContainer = () => {
   const handleSubmit = async () => {
     if (submitForm.isLoading) return;
     const form = formRef.current;
-    if (!form?.checkValidity()) {
-        showToast('error', 'You have empty field(s)');
-        return;
-    }
+    if (!form?.checkValidity()) return;
     const application = { ...INITIAL_FORM_DATA, ...Object.fromEntries(new FormData(form)) };
     if (application.name_of_school === 'Others') {
       application.other_names = application.other_names.trim();
@@ -475,6 +474,11 @@ const FormContainer = () => {
               id="memberDetails"
               className="[&_:is(input,select)]:font-sans [&_:is(input,select)]:font-normal"
               ref={formRef}
+              onInvalid={(event) => {
+                event.preventDefault();
+                const dialog = incompleteDialogRef.current;
+                if (dialog && !dialog.open) dialog.showModal();
+              }}
               onSubmit={(e) => {
                 e.preventDefault();
                 void handleSubmit();
@@ -940,13 +944,32 @@ const FormContainer = () => {
                 </div>
               </div>
               <Button
-                disabled={!isFormValid}
+                disabled={isFormValid === null}
                 loading={submitForm.isLoading}
+                muted={isFormValid === false}
               >
                 Send Application
               </Button>
             </form>
           )}
+          <dialog
+            ref={incompleteDialogRef}
+            role="alertdialog"
+            aria-labelledby="incomplete-application-title"
+            aria-describedby="incomplete-application-message"
+            className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-6 text-center text-aiesec-neutral-800 shadow-lg backdrop:bg-black/50"
+            onClose={() => formRef.current?.querySelector<HTMLElement>(':invalid')?.focus()}
+          >
+            <h2 id="incomplete-application-title" className="text-xl font-bold">
+              Complete your application
+            </h2>
+            <p id="incomplete-application-message" className="mt-2 text-body">
+              Please answer all required questions and check your answers before submitting.
+            </p>
+            <form method="dialog" className="mt-6">
+              <Button>Back to form</Button>
+            </form>
+          </dialog>
         </div>
     </div>
   );

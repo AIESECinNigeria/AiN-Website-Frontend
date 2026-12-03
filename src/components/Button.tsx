@@ -6,6 +6,7 @@ interface ButtonProps {
   disabled?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   loading?: boolean;
+  muted?: boolean;
   noRadius?: boolean;
   subClass?: string;
 }
@@ -16,6 +17,7 @@ const Button: React.FC<ButtonProps> = ({
   disabled = false,
   onClick,
   loading = false,
+  muted = false,
   noRadius = false,
   subClass,
 }) => {
@@ -25,7 +27,7 @@ const Button: React.FC<ButtonProps> = ({
     : '';
 
   const primaryButton =
-    'mx-auto flex h-[43px] w-fit min-w-[135px] max-w-full cursor-pointer items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-medium leading-[1.1875] transition-colors enabled:hover:bg-aiesec-blue/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aiesec-blue-dark disabled:cursor-not-allowed disabled:bg-aiesec-neutral-200 disabled:text-aiesec-neutral-700 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-adaptive-24 lg:leading-[1.5] lg:tracking-[-0.01em]';
+    'mx-auto flex h-[43px] w-fit min-w-[135px] max-w-full cursor-pointer items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-medium leading-[1.1875] transition-colors enabled:not-data-muted:hover:bg-aiesec-blue/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aiesec-blue-dark disabled:cursor-not-allowed disabled:bg-aiesec-neutral-200 disabled:text-aiesec-neutral-700 data-muted:bg-aiesec-neutral-200 data-muted:text-aiesec-neutral-700 lg:h-17 lg:min-w-[191px] lg:px-8 lg:py-4 lg:text-adaptive-24 lg:leading-[1.5] lg:tracking-[-0.01em]';
 
   // .nv (including max-lg breakpoint for <= 1023px and disabled state)
   const nvStyles =
@@ -55,6 +57,7 @@ const Button: React.FC<ButtonProps> = ({
       className={`${type === 'primary' && !subClass ? primaryButton : baseButton} ${variantStyles} ${subClassStyles} ${radiusOverride}`.trim()}
       onClick={onClick}
       disabled={loading || disabled}
+      data-muted={muted || undefined}
     >
       {loading ? (
         <span
