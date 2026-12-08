@@ -162,6 +162,8 @@ const referralSources = [
   { value: 'Twitter', label: 'X' },
   { value: 'Instagram', label: 'Instagram' },
   { value: 'LinkedIn', label: 'Linkedin' },
+  { value: 'TikTok', label: 'TikTok' },
+  { value: 'WhatsApp', label: 'WhatsApp' },
 ];
 
 const sectionHeadingClass = 'mb-5 text-subheading text-aiesec-blue md:mb-0 lg:text-adaptive-36 lg:leading-[1.2]';
