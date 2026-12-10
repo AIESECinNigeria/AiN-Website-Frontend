@@ -141,7 +141,7 @@ export default function BlogGrid({ articles }: { articles: BlogPost[] }) {
                   image={article.coverImage}
                   alt={article.title}
                   loading="eager"
-                  className="h-[200px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] lg:aspect-[434.67/281] lg:h-auto"
+                  className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
                 />
                 <span className="absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-full bg-white text-gray-900 opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
                   <ArrowUpRightIcon className="size-4" />
