@@ -53,7 +53,7 @@ export default function BlogArticle({ article, related }: { article: BlogPost; r
             alt={article.title}
             sizes="(max-width: 1023px) calc(100vw - 32px), calc(100vw - 160px)"
             loading="eager"
-            className="aspect-[358/220] w-full object-cover lg:aspect-[1352/500]"
+            className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
           />
         </div>
 
@@ -79,7 +79,7 @@ export default function BlogArticle({ article, related }: { article: BlogPost; r
                 <BlogImage
                   image={post.coverImage}
                   alt={post.title}
-                  className="aspect-[358/200] w-full object-cover lg:aspect-[434.67/281]"
+                  className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
                 />
               </div>
               <div className="mt-4 flex items-center justify-between gap-[6px] text-[14px] italic leading-5 tracking-[-0.01em] text-aiesec-gray lg:mt-4 lg:text-base lg:leading-6">
