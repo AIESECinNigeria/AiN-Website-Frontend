@@ -16,32 +16,32 @@ const faqs: FaqItem[] = [
   {
     question: "What opportunities does AIESEC offer?",
     answer:
-      "We offer international exchanges — Global Volunteer, Global Talent, and Global Teacher — as well as national volunteering and a membership programme where you build leadership through real, hands-on work.",
+      "You can volunteer in communities across Nigeria, participate in international exchanges, join AIESEC as a member, or explore opportunities to work with organisations and partners.",
   },
   {
     question: "Who can participate in an AIESEC exchange?",
     answer:
-      "Young people, typically between 18 and 30, including students, graduates, and NYSC members. Specific eligibility depends on the programme you choose.",
+      "Young Nigerians who meet the requirements for a specific exchange opportunity can apply. Eligibility may vary depending on the programme, destination, and role.",
   },
   {
     question: "How do I apply for an international exchange?",
     answer:
-      "Create a profile on aiesec.org, choose an opportunity that fits your goals, and our team in Nigeria will guide you through selection, preparation, and departure.",
+      "Explore available exchange opportunities, find one that matches your interests and eligibility, and submit an application. Our team will guide you through the process.",
   },
   {
     question: "Is AIESEC in my city?",
     answer:
-      "AIESEC is present in 15+ cities across Nigeria. Check the locations section on our About page to find the entity closest to you.",
+      "AIESEC is currently present in the following cities and regions in Nigeria: Abeokuta, Abuja, Akure, Awka, Benin City, Calabar, Enugu, Ekiti, Ibadan, Ile-Ife, Ilorin, Jos, Kano, Lagos, Port Harcourt, and Zaria.",
   },
   {
     question: "Who can become a member of AIESEC in Nigeria?",
     answer:
-      "Any young person who wants to develop their leadership can join. We welcome members from all backgrounds and fields of study.",
+      "AIESEC is open to young people in Nigeria who want to develop their skills, gain practical experience, build connections, and take on leadership opportunities.",
   },
   {
     question: "Do I need previous experience to become a member?",
     answer:
-      "No. You don't need prior experience — just the drive to learn and lead. We provide the training, mentorship, and hands-on projects to help you grow.",
+      "No. AIESEC is a learning environment, and many roles provide opportunities to develop practical skills while working with a team and taking on real responsibilities.",
   },
 ];
 

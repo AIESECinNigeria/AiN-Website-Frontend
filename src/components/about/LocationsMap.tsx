@@ -28,6 +28,7 @@ const locations: Location[] = [
   { city: "Akure", state: "Ondo", imageId: "akure" },
   { city: "Abeokuta", state: "Ogun", imageId: "beks" },
   { city: "Abuja", state: "Federal Capital Territory", imageId: "abuja" },
+  { city: "Awka", state: "Anambra", imageId: "abuja" },
   { city: "Benin", state: "Edo", imageId: "benin" },
   { city: "Ife", state: "Osun" },
   { city: "Ilorin", state: "Kwara", imageId: "ilorin" },
@@ -53,6 +54,8 @@ const locationDescriptions: Record<string, string> = {
     "AIESEC in Zaria gives young people the chance to practise leadership, contribute to their community, and explore international opportunities.",
   Abuja:
     "Standing out as a young person in a city full of big organizations can be difficult. AIESEC in Abuja gives you a seat at the table and direct access to global opportunities.",
+  Awka:
+    "TBD",
   Ilorin:
     "AIESEC in Ilorin works with students and career-driven young people, opening trusted doors to global internships, volunteering, and hands-on leadership experience.",
   Ekiti:
