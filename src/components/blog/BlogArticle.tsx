@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BlogCover from "@/components/blog/BlogCover";
 import BlogImage from "@/components/blog/BlogImage";
 import BlogRichText from "@/components/blog/BlogRichText";
 import { youtubeEmbedUrl } from "@/lib/blog/content";
@@ -48,12 +49,11 @@ export default function BlogArticle({ article, related }: { article: BlogPost; r
         </div>
 
         <div className="mt-6 overflow-hidden rounded-[20px] lg:mt-10">
-          <BlogImage
+          <BlogCover
             image={article.coverImage}
             alt={article.title}
             sizes="(max-width: 1023px) calc(100vw - 32px), calc(100vw - 160px)"
             loading="eager"
-            className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
           />
         </div>
 
@@ -76,10 +76,9 @@ export default function BlogArticle({ article, related }: { article: BlogPost; r
           {related.map((post) => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="group block pb-[5px] lg:pb-0">
               <div className="overflow-hidden rounded-[20px]">
-                <BlogImage
+                <BlogCover
                   image={post.coverImage}
                   alt={post.title}
-                  className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
                 />
               </div>
               <div className="mt-4 flex items-center justify-between gap-[6px] text-[14px] italic leading-5 tracking-[-0.01em] text-aiesec-gray lg:mt-4 lg:text-base lg:leading-6">
