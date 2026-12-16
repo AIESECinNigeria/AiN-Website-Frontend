@@ -20,6 +20,8 @@ export interface BlogImageData {
   alt?: string;
   width?: number;
   height?: number;
+  crop?: { top: number; bottom: number; left: number; right: number };
+  hotspot?: { x: number; y: number; width: number; height: number };
 }
 
 export interface BlogContentSection {

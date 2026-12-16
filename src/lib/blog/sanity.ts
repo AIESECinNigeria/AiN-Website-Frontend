@@ -10,7 +10,7 @@ const publishedArticles = '_type == "blogArticle" && defined(slug.current) && !(
 const imageFields = '"url": asset->url, alt, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height';
 const fields = `
   _id, title, "slug": slug.current,
-  "coverImage": coverImage { ${imageFields} },
+  "coverImage": coverImage { ${imageFields}, crop, hotspot },
   caption, "author": author->{name}, postedDate,
   "category": select(defined(category->title) => category->title, category),
   "categories": categories[]->title,
