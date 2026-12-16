@@ -15,20 +15,13 @@ export default function BlogCover({
   if (!image?.url) return null;
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-aiesec-neutral-100">
-      <BlogImage
-        image={image}
-        alt=""
-        sizes={sizes}
-        loading={loading}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
-      />
+    <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-aiesec-neutral-100">
       <BlogImage
         image={image}
         alt={alt}
         sizes={sizes}
         loading={loading}
-        className="relative z-10 h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-fill"
       />
     </div>
   );
