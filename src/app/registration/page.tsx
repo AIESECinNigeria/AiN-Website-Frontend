@@ -5,7 +5,6 @@ import classes from './page.module.css';
 import Button from '@/components/Button';
 import { useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 interface SubmitFormState {
     isLoading: boolean;
@@ -451,7 +450,7 @@ const FormContainer = () => {
               }
             >
               <div
-                className="relative flex max-h-[calc(100dvh-2rem)] w-[85%] flex-col items-center gap-7.5 overflow-y-auto rounded-[20px] bg-white px-5 pt-10 pb-5 shadow-lg sm:w-[70%] sm:rounded-[30px] sm:px-8 sm:py-16 lg:flex-row lg:justify-center"
+                className="relative flex max-h-[calc(100dvh-2rem)] w-[85%] max-w-[480px] flex-col items-center overflow-y-auto rounded-[20px] bg-white px-5 pt-10 pb-5 shadow-lg sm:rounded-[30px] sm:px-8 sm:py-16"
                 onClick={(e) => e.stopPropagation()}
               >
                 <Link
@@ -461,13 +460,8 @@ const FormContainer = () => {
                 >
                   X
                 </Link>
-                <div className="w-full max-w-[300px] shrink-0 lg:min-w-0 lg:max-w-[600px] lg:flex-[3]">
-                  <Image src="/images/suveyPic.png" alt="Youth Signal Survey: Speak up!" width={791} height={467} sizes="(min-width: 1512px) 600px, (min-width: 1024px) 42vw, 300px" className="block h-auto w-full object-contain" />
-                </div>
-                <div className="flex w-full max-w-[300px] flex-col gap-[15px] text-center text-body text-[#5C5C5C] lg:min-w-0 lg:max-w-[400px] lg:flex-[2] lg:text-left lg:text-adaptive-24 lg:leading-[1.5]">
+                <div className="w-full text-center text-body text-[#5C5C5C] lg:text-adaptive-24 lg:leading-[1.5]">
                     <p>Thank you for taking the first step toward joining AIESEC! Your registration was successful.</p>
-                    <p>Because your voice matters, we would like you to spare a few minutes to take the Youth Signal Survey.</p>
-                    <Link className="mt-5 inline-flex w-full items-center justify-center rounded-pill bg-aiesec-blue px-6 py-3 font-medium leading-[1.2] text-white transition-colors hover:bg-aiesec-blue/90 lg:h-17 lg:px-8 lg:py-4" href="https://bit.ly/YSS_2026">Take the Survey</Link>
                 </div>
               </div>
             </div>
