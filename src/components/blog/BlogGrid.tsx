@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import BlogImage from "@/components/blog/BlogImage";
+import BlogCover from "@/components/blog/BlogCover";
 import type { BlogPost } from "@/lib/blog/types";
 
 type Filter = string;
@@ -137,11 +137,10 @@ export default function BlogGrid({ articles }: { articles: BlogPost[] }) {
           <article key={article.id}>
             <Link href={`/blog/${article.slug}`} className="group block">
               <div className="relative overflow-hidden rounded-[20px]">
-                <BlogImage
+                <BlogCover
                   image={article.coverImage}
                   alt={article.title}
                   loading="eager"
-                  className="aspect-video w-full bg-aiesec-neutral-100 object-contain"
                 />
                 <span className="absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-full bg-white text-gray-900 opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
                   <ArrowUpRightIcon className="size-4" />
