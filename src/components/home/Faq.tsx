@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 interface FaqItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 const faqs: FaqItem[] = [
@@ -23,10 +23,23 @@ const faqs: FaqItem[] = [
     answer:
       "Young Nigerians who meet the requirements for a specific exchange opportunity can apply. Eligibility may vary depending on the programme, destination, and role.",
   },
-  {
+   {
     question: "How do I apply for an international exchange?",
-    answer:
-      "Explore available exchange opportunities, find one that matches your interests and eligibility, and submit an application. Our team will guide you through the process.",
+    answer: (
+      <>
+        Explore available exchange opportunities at{" "}
+        <a
+          href="https://aiesec.ng/ogx"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold underline underline-offset-2 hover:opacity-80"
+        >
+          aiesec.ng/ogx
+        </a>
+        , find one that matches your interests and eligibility, and submit an
+        application. Our team will guide you through the process.
+      </>
+    ),
   },
   {
     question: "Is AIESEC in my city?",
