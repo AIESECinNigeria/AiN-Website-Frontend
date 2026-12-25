@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { backendApiUrl } from '@/lib/api';
 
 interface YSFFormData {
   fullName: string;
@@ -141,7 +142,7 @@ formData.phoneNumber
         how_hear_about_ysf: formData.discoverySource,
       };
 
-      const response = await fetch('https://ain-backend.fly.dev/api/ysf_2026/register', {
+      const response = await fetch(backendApiUrl('/api/ysf_2026/register'), {
         method: 'POST',
 
         headers: {

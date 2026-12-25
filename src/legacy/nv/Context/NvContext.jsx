@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useState } from 'react';
 import { requestHandler2 } from '../HelperFunctions/requestHandler';
+import { apiUrl } from '@/lib/api';
 
 export const NvContext = createContext();
 
@@ -31,7 +32,7 @@ const NvContextProvider = ({ children }) => {
 
   const submitNvSignUpForm = () => {
     requestHandler2({
-      url: 'https://ain-backend.fly.dev/api/nv/register',
+      url: apiUrl('/api/nv/register'),
       data: nvSignUpForm,
       setState: setNvSignUpSubmit,
       method: 'POST',

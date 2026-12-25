@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import SuccessView from '../../Components/LSSuccess/SuccessView';
 import CloudImage from "@/components/CloudImage";
+import { backendApiUrl } from "@/lib/api";
 
 interface NotifyOptions {
   status: string;
@@ -36,7 +37,7 @@ const LeadershipWaitlist = () => {
       };
       setLoading(true);
 
-      fetch('https://ain-backend.fly.dev/api/submit_email', {
+      fetch(backendApiUrl('/api/submit_email'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

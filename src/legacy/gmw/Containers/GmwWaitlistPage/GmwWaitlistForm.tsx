@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import toast from "@/legacy/gmw/lib/toast";
+import { backendApiUrl } from "@/lib/api";
 
 interface GmwFormData {
   name: string;
@@ -118,7 +119,7 @@ const GmwWaitlistForm = () => {
 
     console.log("Submitting Data:", formData);
     const payload = { ...formData, email: String(formData.email) };
-    fetch("https://ain-backend.fly.dev/api/gmw2026/register", {
+    fetch(backendApiUrl("/api/gmw2026/register"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

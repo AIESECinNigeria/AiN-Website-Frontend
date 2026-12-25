@@ -2,6 +2,7 @@
 import { createContext, useState } from 'react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { requestHandler2 } from '../HelperFunctions/requestHandler';
+import { backendApiUrl } from '@/lib/api';
 
 export interface NvSignUpForm {
   name: string;
@@ -63,7 +64,7 @@ const NvContextProvider = ({ children }: { children: ReactNode }) => {
 
   const submitNvSignUpForm = () => {
     requestHandler2({
-      url: 'https://ain-backend.fly.dev/api/nv/register',
+      url: backendApiUrl('/api/nv/register'),
       data: nvSignUpForm,
       setState: setNvSignUpSubmit,
       method: 'POST',

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import SuccessView from '../../Components/LSSuccess/SuccessView';
+import { backendApiUrl } from '@/lib/api';
 
 interface NotifyOptions {
   status: string;
@@ -129,7 +130,7 @@ const RegisterForm = () => {
   };
 
   const submitForm = () => {
-    fetch('https://ain-backend.fly.dev/api/register_delegate', {
+    fetch(backendApiUrl('/api/register_delegate'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

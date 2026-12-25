@@ -5,8 +5,10 @@ import {
   graduateNationOptions, graduateTravelTimeField,
 } from "../data/formFields";
 
-const UPLOAD_CV_ENDPOINT = "https://ain-backend.fly.dev/api/ogx/upload-cv";
-const REGISTER_ENDPOINT = "https://ain-backend.fly.dev/api/ogx/register";
+import { backendApiUrl } from "@/lib/api";
+
+const UPLOAD_CV_ENDPOINT = backendApiUrl("/api/ogx/upload-cv");
+const REGISTER_ENDPOINT = backendApiUrl("/api/ogx/register");
 
 const TRACK_LABELS: Record<string, string> = { volunteer: "GV", intern: "GTA", teach: "GTE" };
 const TRACK_NATION_KEYS: Record<string, string> = { volunteer: "gv_preferred_countries", intern: "gta_preferred_countries", teach: "gte_preferred_countries" };

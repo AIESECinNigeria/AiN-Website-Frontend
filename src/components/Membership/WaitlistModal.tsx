@@ -4,6 +4,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { schools } from "@/data/schools";
+import { backendApiUrl } from "@/lib/api";
 
 interface FormState {
   firstName: string;
@@ -138,8 +139,7 @@ const INTERESTS = [
 
 const SOURCES = ["Social Media", "Friend or Referral", "Campus Event", "AIESEC Website", "Other"];
 
-const WAITLIST_ENDPOINT =
-  "https://ain-backend.fastapicloud.dev/api/member-recruitment-waitlist/register";
+const WAITLIST_ENDPOINT = backendApiUrl("/api/member-recruitment-waitlist/register");
 
 /** Turns the form into the JSON body the backend expects. */
 function toPayload(form: FormState) {

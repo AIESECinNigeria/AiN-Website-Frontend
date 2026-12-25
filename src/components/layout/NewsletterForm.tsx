@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { backendApiUrl } from "@/lib/api";
 
 type SubmitStatus = "idle" | "submitting" | "subscribed" | "duplicate" | "error";
 
@@ -28,7 +29,7 @@ export default function NewsletterForm() {
     setStatus("submitting");
 
     try {
-      const response = await fetch("https://ain-backend.fly.dev/api/submit_email", {
+      const response = await fetch(backendApiUrl("/api/submit_email"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

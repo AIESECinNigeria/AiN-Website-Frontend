@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import { backendApiUrl } from '@/lib/api';
 
 export interface IYDFormData {
   fullName: string;
@@ -103,8 +104,8 @@ const useIYDForm = () => {
         expectations: formData.expectations,
       };
 
-      // NOTE: confirm/replace this endpoint — guessed from the YSF pattern (ain-backend.fly.dev/api/{event}_2026/register)
-      const response = await fetch('https://ain-backend.fly.dev/api/iyd_2026/register', {
+      // NOTE: confirm/replace this endpoint — guessed from the YSF pattern (/api/{event}_2026/register)
+      const response = await fetch(backendApiUrl('/api/iyd_2026/register'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

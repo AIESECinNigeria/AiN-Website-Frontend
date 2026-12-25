@@ -5,6 +5,7 @@ import classes from './page.module.css';
 import Button from '@/components/Button';
 import { useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
+import { backendApiUrl } from '@/lib/api';
 
 interface SubmitFormState {
     isLoading: boolean;
@@ -368,7 +369,7 @@ const FormContainer = () => {
   
     try {
         const response = await fetch(
-            'https://ain-backend.fly.dev/api/recruitment',
+            backendApiUrl('/api/recruitment'),
             {
             method: 'POST',
             headers: {
