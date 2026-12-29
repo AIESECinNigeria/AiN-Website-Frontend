@@ -1,14 +1,17 @@
-/**
- * Cloudinary URL helper for the ported program pages (gmw / nv / ysf / iyd / ls).
- * These legacy pages originally imported local image files; during the port the
- * images were migrated to Cloudinary. `cld("ain/<page>/<name>")` returns the
- * delivery URL so the original <img>/background markup stays identical except
- * for the source. Upload the images listed in CLOUDINARY-IMAGE-MANIFEST.md under
- * these public IDs.
- */
+import assets from "./r2-assets.json";
+
 export const CLOUDINARY_CLOUD =
   process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "njljiov2";
 
+const publicBase = process.env.NEXT_PUBLIC_R2_BASE_URL?.trim().replace(/\/+$/, "");
+const renditions: Readonly<Record<string, string>> = assets;
+
 export function cld(id: string, transform = "f_auto,q_auto"): string {
+  // Crops, grayscale treatments and downloads each have their own stored file.
+  const fixedUrl = id.startsWith("https://res.cloudinary.com/");
+  const key = renditions[fixedUrl ? id : `${transform}/${id}`];
+  if (publicBase && key) return `${publicBase}/${key}`;
+  if (fixedUrl) return id;
+
   return `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/${transform}/${id}`;
 }

@@ -1,6 +1,7 @@
 "use client";
 import classes from './NvProjectsPageWriteUp.module.css';
 import { cld } from '@/lib/cloudinary';
+import CloudImage from '@/components/CloudImage';
 import Button from '../../Components/Button/Button';
 import HalfHighlight from '../../Components/HalfHighlight/HalfHighlight';
 import { useRouter } from 'next/navigation';
@@ -20,7 +21,13 @@ const NvProjectsPageWriteUp = ({
 
   return (
     <>
-      <div className={classes.container}>
+      <div className={`${classes.container} relative isolate`}>
+        <CloudImage
+          id="ain/nv/projectbg"
+          alt=""
+          loading="eager"
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover [@media(min-width:1023px)_and_(max-width:1300px)]:hidden"
+        />
         <h4>
           "<HalfHighlight color="#F15A29">Volunteers</HalfHighlight> are the only human beings on the
           <br /> face of the earth who reflect this nation's

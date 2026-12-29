@@ -1,8 +1,10 @@
 "use client";
 import { useRouter } from 'next/navigation';
+import { cld } from '@/lib/cloudinary';
 
-let modalBody =
-  'https://res.cloudinary.com/dof4l5eul/image/upload/v1743762926/AIESEC/NVSuccess_doh17j.png';
+const modalBody = cld(
+  'https://res.cloudinary.com/dof4l5eul/image/upload/v1743762926/AIESEC/NVSuccess_doh17j.png',
+);
 
 const ModalBody = () => {
   const router = useRouter();
