@@ -1,13 +1,6 @@
-import { CLOUDINARY_CLOUD } from "@/lib/cloudinary";
+import { cld, CLOUDINARY_CLOUD } from "@/lib/cloudinary";
 
-/** Cloudinary image by public ID. Set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and
- * replace the IDs in each page with the IDs uploaded to your Cloudinary account.
- *
- * Pass `crop` + `ar` to have Cloudinary deliver the image already cropped to the
- * exact aspect ratio of its slot (so uploads of any size match the design with
- * no distortion). `gravity` controls what the crop keeps (defaults to smart
- * `auto`); `grayscale` applies the black-and-white treatment server-side.
- */
+/** The public ID and crop settings select the exact stored image variant. */
 export default function CloudImage({
   id,
   alt,
@@ -59,7 +52,7 @@ export default function CloudImage({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`https://res.cloudinary.com/${cloud}/image/upload/${transform}/${id}`}
+      src={cld(id, transform)}
       alt={alt}
       loading={loading}
       className={className}

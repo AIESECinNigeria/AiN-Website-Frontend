@@ -6,8 +6,9 @@ import HeaderText from '../../Components/HeaderText/HeaderText';
 import { scrollToTheTop } from '@/lib/scrollToTop';
 import { cld } from '@/lib/cloudinary';
 
-const aiesecMember2 =
-  'https://res.cloudinary.com/dof4l5eul/image/upload/v1743761985/AIESEC/aiesecMember2_st2ftj.png';
+const aiesecMember2 = cld(
+  'https://res.cloudinary.com/dof4l5eul/image/upload/v1743761985/AIESEC/aiesecMember2_st2ftj.png',
+);
 
 const NvHomeImpact = () => {
   // Router
